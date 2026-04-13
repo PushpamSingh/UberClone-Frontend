@@ -17,6 +17,12 @@ const Signuppage = () => {
     try {
       console.log(userdata);
       await mutateAsync(userdata);
+      setUserdata({
+        firstname: "",
+        lastname: "",
+        email: "",
+        password: "",
+      });
       navigate("/");
     } catch (error) {
       console.log(error);
@@ -88,7 +94,7 @@ const Signuppage = () => {
         >
           <span className="flex text-center w-full justify-center items-center gap-2">
             <h2>Regiter </h2>
-            {isPending?<Loader className="animate-spin" />:""}
+            {isPending ? <Loader className="animate-spin" /> : ""}
           </span>
         </button>
         <p className="w-full text-center">
