@@ -1,22 +1,33 @@
-import { ArrowRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import React, { useEffect, useState } from "react";
+import { MapView } from "../components/MapView";
 
 const Homepage = () => {
+  const [location, setLocation] = useState({ lat: "", lng: "" });
+  useEffect(() => {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+
+        setLocation({ lat, lng });
+      },
+      (err) => {
+        console.log(err);
+        alert("location denied!");
+      },
+    );
+  }, []);
   return (
-    <div> 
-      <div className="h-screen bg-[url('/trafic.jpg')] bg-cover bg-center flex flex-col justify-between pt-5">
-        <h1 className='ml-8 text-3xl text-white'>Ride</h1>
-        <div className='bg-white text-black flex flex-col pb-2'>
-            <h1 className='text-2xl mx-4 p-2 mb-4'>Get Started With Ride</h1>
-            <button className='text-2xl bg-black text-white w-[90%] p-2 cursor-pointer mx-auto flex items-center justify-center gap-3'>
+    <div>
+      <p>user Location</p>
 
-                <Link to='/login' >Continue</Link>
-                <span className='mt-2'><ArrowRight/></span>
-            </button>
-        </div>
-      </div>
+      {location?.lat && location?.lng ? (
+        <MapView lat={location.lat} lng={location.lng} />
+      ) : (
+        <p>Getting location...</p>
+      )}
     </div>
-  )
-}
+  );
+};
 
-export default Homepage
+export default Homepage;

@@ -23,7 +23,7 @@ const Signuppage = () => {
         email: "",
         password: "",
       });
-      navigate("/");
+      navigate("/home");
     } catch (error) {
       console.log(error);
     }

@@ -17,7 +17,7 @@ const Loginpage = () => {
     try {
       console.log("login user: ", userdata);
       await mutateAsync(userdata);
-      navigate("/");
+      navigate("/home");
     } catch (error) {
       console.log("error in login ");
     }

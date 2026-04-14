@@ -53,7 +53,7 @@ const Captainsignuppage = () => {
         },
       });
       setStep("")
-      // navigate("/")
+      navigate("/home")
     } catch (error) {
       console.log(error);
     }

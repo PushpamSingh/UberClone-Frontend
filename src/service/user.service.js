@@ -2,13 +2,8 @@ import axios from "axios";
 
 const API = axios.create({
     baseURL: import.meta.env.VITE_BASE_URL,
-    // withCredentials: true
+    withCredentials: true
 })
-
-console.log(API().baseURL);
-console.log(import.meta.env.BASE_URL);
-
-const token = localStorage.getItem("token")
 
 class UserService {
     async registerUser(userdata) {
@@ -37,18 +32,20 @@ class UserService {
     }
     async getUser() {
         try {
+            const token = localStorage.getItem("token")
             const response = await API.get("/api/user/get-me",{headers:{Authorization:`Bearer ${token}`}})
             return response?.data || null
         } catch (error) {
-            throw error.response?.data?.message || "Registeration Failed"
+            throw error.response?.data?.message || "Get User Failed"
         }
     }
-      async logoutUser() {
+    async logoutUser() {
         try {
+            const token = localStorage.getItem("token")
             const response = await API.post("/api/user/logout",{},{headers:{Authorization:`Bearer ${token}`}})
             return response?.data || null
         } catch (error) {
-            throw error.response?.data?.message || "Registeration Failed"
+            throw error.response?.data?.message || "Logout Failed"
         }
     }
 }

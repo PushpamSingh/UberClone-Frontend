@@ -1,11 +1,9 @@
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: import.meta.env.BASE_URL,
+    baseURL: import.meta.env.VITE_BASE_URL,
     withCredentials: true
 })
-
-const token = localStorage.getItem("captain_token")
 
 class CaptainService {
     async registerCaptain(captaindata) {
@@ -24,7 +22,7 @@ class CaptainService {
         try {
             const response = await API.post("/api/captain/login-captain", { email, password })
              if(response?.data){
-                localStorage.setItem("token",response?.data?.data?.token)
+                localStorage.setItem("captain_token",response?.data?.data?.token)
                 return response?.data || null
             }
             return null
@@ -34,6 +32,7 @@ class CaptainService {
     }
     async getCaptain() {
         try {
+            const token = localStorage.getItem("captain_token")
             const response = await API.get("/api/captain/get-capatin",{headers:{Authorization:`Bearer ${token}`}})
             return response?.data || null
         } catch (error) {
@@ -42,6 +41,7 @@ class CaptainService {
     }
       async logoutCaptain() {
         try {
+            const token = localStorage.getItem("captain_token")
             const response = await API.post("/api/captain/logout-captain",{},{headers:{Authorization:`Bearer ${token}`}})
             return response?.data || null
         } catch (error) {
